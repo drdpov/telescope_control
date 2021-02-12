@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Telescope</string>
+
+    <!-- BUTTONS -->
+    <string name="up">Вверх</string>
+    <string name="down">Вниз</string>
+    <string name="left">Влево</string>
+    <string name="right">Вправо</string>
+    <string name="stop">Стоп</string>
+
+    <!-- STATUS -->
+    <string name="init_status">Инициализация</string>
+    <string name="ready_status">Готов к работе</string>
+
+    <!-- HINT -->
+    <string name="hint_parameter">Угловая скорость (default 1800)</string>
+
+</resources>
