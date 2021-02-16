@@ -1,6 +1,9 @@
 package space.ffisherr.telescope;
 
+import android.content.Intent;
 import android.os.StrictMode;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -8,6 +11,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
+import androidx.appcompat.widget.Toolbar;
 import space.ffisherr.telescope.backend.Connection;
 import space.ffisherr.telescope.backend.SocketEventListener;
 
@@ -26,6 +30,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private TextView statusField;
     private TextView errorField;
     private Connection connection = null;
+    private Toolbar toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +42,23 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         errorField = findViewById(R.id.errorField);
         editParameter = findViewById(R.id.editParameter);
         statusField = findViewById(R.id.statusField);
+        toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.settings_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if(item.getItemId() == R.id.action_settings) {
+//            Intent intent = new Intent(this, this.class);
+//            startActivity(intent);
+        }
+        return true;
     }
 
     private void checkStrictMode() {

@@ -15,5 +15,6 @@
 
     <!-- HINT -->
     <string name="hint_parameter">Угловая скорость (default 1800)</string>
+    <string name="settings_hint">Настройки</string>
 
 </resources>
