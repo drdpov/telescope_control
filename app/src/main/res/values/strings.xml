@@ -6,6 +6,7 @@
     <string name="down">Вниз</string>
     <string name="left">Влево</string>
     <string name="right">Вправо</string>
+    <string name="start">Старт</string>
     <string name="stop">Стоп</string>
 
     <!-- STATUS -->

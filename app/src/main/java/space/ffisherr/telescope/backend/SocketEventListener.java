@@ -6,6 +6,8 @@ public interface SocketEventListener {
 
     void socketOpened();
 
+    void socketClosed();
+
     void errorOccured(String status, String errorMessage);
 
 }
