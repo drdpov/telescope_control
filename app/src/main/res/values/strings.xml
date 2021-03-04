@@ -37,4 +37,10 @@
     <string name="server_ip">server_ip</string>
     <string name="server_port">server_port</string>
     <string name="server_passwd">server_password</string>
+
+    <!--  Скорости  -->
+    <string name="speed_200">Медленно</string>
+    <string name="speed_800">Средне</string>
+    <string name="speed_1600">Очень быстро</string>
+    <string name="speed_1200">Быстро</string>
 </resources>

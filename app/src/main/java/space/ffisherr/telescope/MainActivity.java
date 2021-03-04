@@ -2,6 +2,7 @@ package space.ffisherr.telescope;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.StrictMode;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -12,6 +13,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
+import androidx.appcompat.widget.AppCompatRadioButton;
 import androidx.appcompat.widget.Toolbar;
 import androidx.preference.PreferenceManager;
 import space.ffisherr.telescope.backend.Connection;
@@ -21,12 +23,12 @@ import static space.ffisherr.telescope.backend.MessageUtil.createMessage;
 
 public class MainActivity extends AppCompatActivity implements View.OnClickListener, SocketEventListener {
 
+    private AppCompatRadioButton slowSpeed, commonSpeed, highSpeed, highestSpeed;
     private ImageButton leftBtn;
     private ImageButton rightBtn;
     private ImageButton upBtn;
     private ImageButton downBtn;
     private Button startStopButton;
-    private EditText editParameter;
     private TextView statusField;
     private TextView errorField;
     private Connection connection = null;
@@ -34,6 +36,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private String host;
     private String port;
     private String sPwd;
+    private String speed = "1200";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,8 +46,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         initButtons();
         disableMotionButtons();
         errorField = findViewById(R.id.errorField);
-        editParameter = findViewById(R.id.editParameter);
         statusField = findViewById(R.id.statusField);
+        slowSpeed = findViewById(R.id.slow_speed);
+        commonSpeed = findViewById(R.id.common_speed);
+        highSpeed = findViewById(R.id.high_speed);
+        highestSpeed = findViewById(R.id.highest_speed);
 
         final Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -67,6 +73,48 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             startActivity(intent);
         }
         return true;
+    }
+
+    public void onSpeedSwitchClick(View view) {
+        final boolean isSelected = ((AppCompatRadioButton) view).isChecked();
+        switch (view.getId()) {
+            case R.id.slow_speed:
+                if (isSelected) {
+                    speed = "200";
+                    slowSpeed.setTextColor(Color.WHITE);
+                    commonSpeed.setTextColor(Color.RED);
+                    highSpeed.setTextColor(Color.RED);
+                    highestSpeed.setTextColor(Color.RED);
+                }
+                break;
+            case R.id.common_speed:
+                if (isSelected) {
+                    speed = "800";
+                    slowSpeed.setTextColor(Color.RED);
+                    commonSpeed.setTextColor(Color.WHITE);
+                    highSpeed.setTextColor(Color.RED);
+                    highestSpeed.setTextColor(Color.RED);
+                }
+                break;
+            case R.id.high_speed:
+                if (isSelected) {
+                    speed = "1200";
+                    slowSpeed.setTextColor(Color.RED);
+                    commonSpeed.setTextColor(Color.RED);
+                    highSpeed.setTextColor(Color.WHITE);
+                    highestSpeed.setTextColor(Color.RED);
+                }
+                break;
+            case R.id.highest_speed:
+                if (isSelected) {
+                    speed = "1600";
+                    slowSpeed.setTextColor(Color.RED);
+                    commonSpeed.setTextColor(Color.RED);
+                    highSpeed.setTextColor(Color.RED);
+                    highestSpeed.setTextColor(Color.WHITE);
+                }
+                break;
+        }
     }
 
     private void checkStrictMode() {
@@ -154,24 +202,22 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     @Override
     public void onClick(View v) {
-        String parameter = editParameter.getText().toString();
-        parameter = parameter.isEmpty() ? "1500" : parameter;
         switch (v.getId()) {
             case R.id.upButton:
                 statusField.setText("UP");
-                send(createMessage("U", parameter));
+                send(createMessage("U", speed));
                 break;
             case R.id.downButton:
                 statusField.setText("DOWN");
-                send(createMessage("D", parameter));
+                send(createMessage("D", speed));
                 break;
             case R.id.leftButton:
                 statusField.setText("LEFT");
-                send(createMessage("L", parameter));
+                send(createMessage("L", speed));
                 break;
             case R.id.rightButton:
                 statusField.setText("RIGHT");
-                send(createMessage("R", parameter));
+                send(createMessage("R", speed));
                 break;
             default:
                 statusField.setText("Unknown command");
@@ -242,4 +288,5 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private String getSetting(int propertyId, int defaultPropertyId) {
         return settings.getString(getString(propertyId), getResources().getString(defaultPropertyId));
     }
+
 }
