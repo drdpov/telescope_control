@@ -1,6 +1,7 @@
 package space.ffisherr.telescope;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.StrictMode;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -12,6 +13,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import androidx.appcompat.widget.Toolbar;
+import androidx.preference.PreferenceManager;
 import space.ffisherr.telescope.backend.Connection;
 import space.ffisherr.telescope.backend.SocketEventListener;
 
@@ -19,8 +21,6 @@ import static space.ffisherr.telescope.backend.MessageUtil.createMessage;
 
 public class MainActivity extends AppCompatActivity implements View.OnClickListener, SocketEventListener {
 
-    private static final String HOST = "192.168.43.47";//"192.168.7.111";
-    private static final Integer PORT = 2200;
     private ImageButton leftBtn;
     private ImageButton rightBtn;
     private ImageButton upBtn;
@@ -30,7 +30,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private TextView statusField;
     private TextView errorField;
     private Connection connection = null;
-    private Toolbar toolbar;
+    private SharedPreferences settings;
+    private String host;
+    private String port;
+    private String sPwd;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,8 +45,12 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         errorField = findViewById(R.id.errorField);
         editParameter = findViewById(R.id.editParameter);
         statusField = findViewById(R.id.statusField);
-        toolbar = findViewById(R.id.toolbar);
+
+        final Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+
+        settings = PreferenceManager.getDefaultSharedPreferences(this);
+        setServerSettings();
     }
 
     @Override
@@ -55,8 +62,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if(item.getItemId() == R.id.action_settings) {
-//            Intent intent = new Intent(this, this.class);
-//            startActivity(intent);
+            onStopClick();
+            Intent intent = new Intent(this, SettingsActivity.class);
+            startActivity(intent);
         }
         return true;
     }
@@ -102,12 +110,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         rightBtn.setOnClickListener(this);
         upBtn.setOnClickListener(this);
         downBtn.setOnClickListener(this);
-        startStopButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                onStartStopClick();
-            }
-        });
+        startStopButton.setOnClickListener(v -> onStartStopClick());
     }
 
     private void onStartStopClick() {
@@ -121,33 +124,24 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
     private void startConnection() {
-        connection = new Connection(HOST, PORT, this);
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    connection.openConnection();
-                    runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            enableMotionButtons();
-                            statusField.setText("START");
-                            startStopButton.setText("Стоп");
-                        }
-                    });
-                    sendStart();
-                    System.out.println("Соединение установлено");
-                } catch (Exception e) {
-                    System.out.println("Ошибка установления соединения");
-                    runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            statusField.setText("Невозможно установить соединение с сервером");
-                        }
-                    });
-                    e.printStackTrace();
-                    connection = null;
-                }
+        setServerSettings();
+        int iPort = Integer.parseUnsignedInt(port);
+        connection = new Connection(host, iPort, this);
+        new Thread(() -> {
+            try {
+                connection.openConnection();
+                runOnUiThread(() -> {
+                    enableMotionButtons();
+                    statusField.setText("START");
+                    startStopButton.setText("Стоп");
+                });
+                sendStart();
+                System.out.println("Соединение установлено");
+            } catch (Exception e) {
+                System.out.println("Ошибка установления соединения");
+                runOnUiThread(() -> statusField.setText("Невозможно установить соединение с сервером"));
+                e.printStackTrace();
+                connection = null;
             }
         }).start();
     }
@@ -161,7 +155,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     @Override
     public void onClick(View v) {
         String parameter = editParameter.getText().toString();
-        parameter = parameter.isEmpty() ? "1800" : parameter;
+        parameter = parameter.isEmpty() ? "1500" : parameter;
         switch (v.getId()) {
             case R.id.upButton:
                 statusField.setText("UP");
@@ -191,13 +185,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     @Override
     public void socketOpened() {
-        runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                enableMotionButtons();
-                statusField.setText("STOP");
-                startStopButton.setText("СТОП");
-            }
+        runOnUiThread(() -> {
+            enableMotionButtons();
+            statusField.setText("STOP");
+            startStopButton.setText("СТОП");
         });
     }
 
@@ -229,7 +220,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
     private void sendStart() {
-        send(createMessage("WAA0001"));
+        send(createMessage("W" + sPwd));
     }
 
     private void sendStop() {
@@ -240,5 +231,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         if (connection != null) {
             connection.sendMessage(message);
         }
+    }
+
+    private void setServerSettings() {
+        host = getSetting(R.string.server_ip, R.string.default_ip);
+        port = getSetting(R.string.server_port, R.string.default_port);
+        sPwd = getSetting(R.string.server_passwd, R.string.default_password);
+    }
+
+    private String getSetting(int propertyId, int defaultPropertyId) {
+        return settings.getString(getString(propertyId), getResources().getString(defaultPropertyId));
     }
 }

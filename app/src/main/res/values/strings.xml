@@ -14,7 +14,27 @@
     <string name="ready_status">Готов к работе</string>
 
     <!-- HINT -->
-    <string name="hint_parameter">Угловая скорость (default 1800)</string>
-    <string name="settings_hint">Настройки</string>
+    <string name="hint_parameter">Угловая скорость (default 1500)</string>
+    <string name="server_ip_hint">192.168.0.111</string>
+    <string name="server_port_hint">2200</string>
+    <string name="server_passwd_hint">AA0001</string>
 
+
+    <!--  SETTINGS  -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_hint">Настройки</string>
+    <string name="server_ip_text">Server IP</string>
+    <string name="server_port_text">Server port</string>
+    <string name="server_passwd_text">Server password</string>
+    <string name="save_settings">Сохранить</string>
+    <string name="discard_settings">Сбросить настройки</string>
+    <string name="pref_settings_file">app_settings</string>
+    <string name="default_ip">192.168.7.111</string>
+    <string name="default_password">AA0001</string>
+    <string name="default_port">2200</string>
+
+    <!--  PREFERENCES NAMES  -->
+    <string name="server_ip">server_ip</string>
+    <string name="server_port">server_port</string>
+    <string name="server_passwd">server_password</string>
 </resources>
