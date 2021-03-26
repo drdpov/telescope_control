@@ -8,7 +8,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,7 +27,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private ImageButton rightBtn;
     private ImageButton upBtn;
     private ImageButton downBtn;
-    private Button startStopButton;
+    private Button stopButton;
     private TextView statusField;
     private TextView errorField;
     private Connection connection = null;
@@ -68,7 +67,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if(item.getItemId() == R.id.action_settings) {
-            onStopClick();
+            destroySocket();
             Intent intent = new Intent(this, SettingsActivity.class);
             startActivity(intent);
         }
@@ -80,7 +79,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         switch (view.getId()) {
             case R.id.slow_speed:
                 if (isSelected) {
-                    speed = "200";
+                    speed = "800";
                     slowSpeed.setTextColor(Color.WHITE);
                     commonSpeed.setTextColor(Color.RED);
                     highSpeed.setTextColor(Color.RED);
@@ -89,7 +88,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 break;
             case R.id.common_speed:
                 if (isSelected) {
-                    speed = "800";
+                    speed = "1600";
                     slowSpeed.setTextColor(Color.RED);
                     commonSpeed.setTextColor(Color.WHITE);
                     highSpeed.setTextColor(Color.RED);
@@ -98,7 +97,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 break;
             case R.id.high_speed:
                 if (isSelected) {
-                    speed = "1200";
+                    speed = "2500";
                     slowSpeed.setTextColor(Color.RED);
                     commonSpeed.setTextColor(Color.RED);
                     highSpeed.setTextColor(Color.WHITE);
@@ -107,7 +106,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 break;
             case R.id.highest_speed:
                 if (isSelected) {
-                    speed = "1600";
+                    speed = "3000";
                     slowSpeed.setTextColor(Color.RED);
                     commonSpeed.setTextColor(Color.RED);
                     highSpeed.setTextColor(Color.RED);
@@ -135,13 +134,19 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     @Override
     protected void onPause() {
         super.onPause();
-        onStopClick();
+        sendStop();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        sendStop();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        onStopClick();
+        destroySocket();
     }
 
     private void initButtons() {
@@ -149,7 +154,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         leftBtn = findViewById(R.id.leftButton);
         upBtn = findViewById(R.id.upButton);
         downBtn = findViewById(R.id.downButton);
-        startStopButton = findViewById(R.id.startStopButton);
+        stopButton = findViewById(R.id.stopButton);
         setBtnListeners();
     }
 
@@ -158,17 +163,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         rightBtn.setOnClickListener(this);
         upBtn.setOnClickListener(this);
         downBtn.setOnClickListener(this);
-        startStopButton.setOnClickListener(v -> onStartStopClick());
+        stopButton.setOnClickListener(v -> onStartStopClick());
     }
 
     private void onStartStopClick() {
-        if (startStopButton.getText().equals("Стоп")) {
-            onStopClick();
-            statusField.setText("STOP");
-            startStopButton.setText("Старт");
-        } else {
-            startConnection();
-        }
+        onStopClick();
     }
 
     private void startConnection() {
@@ -180,8 +179,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 connection.openConnection();
                 runOnUiThread(() -> {
                     enableMotionButtons();
-                    statusField.setText("START");
-                    startStopButton.setText("Стоп");
+                    statusField.setText("STOP");
+                    stopButton.setText("Стоп");
                 });
                 sendStart();
                 System.out.println("Соединение установлено");
@@ -195,8 +194,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
     private void onStopClick() {
+        statusField.setText("STOP");
         sendStop();
-        connection.closeConnection();
+    }
+
+    private void destroySocket() {
+        sendStop();
+        if (connection != null) {
+            connection.closeConnection();
+        }
         disableMotionButtons();
     }
 
@@ -234,15 +240,19 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         runOnUiThread(() -> {
             enableMotionButtons();
             statusField.setText("STOP");
-            startStopButton.setText("СТОП");
+            stopButton.setText("СТОП");
         });
     }
 
     @Override
     public void socketClosed() {
         disableMotionButtons();
-        statusField.setText("STOP");
-        startStopButton.setText("СТАРТ");
+        statusField.setText("Сервер остановлен");
+    }
+
+    @Override
+    public void receivedMessage(String message) {
+        System.out.println("Принято сообщение: " + message);
     }
 
     private void disableMotionButtons() {

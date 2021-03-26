@@ -8,6 +8,8 @@ public interface SocketEventListener {
 
     void socketClosed();
 
+    void receivedMessage(String message);
+
     void errorOccured(String status, String errorMessage);
 
 }
