@@ -36,6 +36,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private String port;
     private String sPwd;
     private String speed = "1200";
+    private TextView azimuthTextView, zenithAngleTextView, u1TextView, u2TextView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +51,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         commonSpeed = findViewById(R.id.common_speed);
         highSpeed = findViewById(R.id.high_speed);
         highestSpeed = findViewById(R.id.highest_speed);
+        azimuthTextView = findViewById(R.id.azimuthTextView);
+        zenithAngleTextView = findViewById(R.id.zenithAngleTextView);
+        u1TextView = findViewById(R.id.u1TextView);
+        u2TextView = findViewById(R.id.u2TextView);
 
         final Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -252,7 +257,27 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     @Override
     public void receivedMessage(String message) {
+        azimuthTextView.setText("Азимут: " + extractMessage(message, "["));
+        zenithAngleTextView.setText("Зенит угол: " + extractMessage(message, "]"));
+        u1TextView.setText("U1: " + extractMessage(message, "%"));
+        u2TextView.setText("U2: " + extractMessage(message, "@"));
         System.out.println("Принято сообщение: " + message);
+    }
+
+    public static String extractMessage(String message, String code) {
+        final StringBuilder builder = new StringBuilder();
+        try {
+            if (message != null && !message.isEmpty() && message.contains(code)) {
+                int index = message.indexOf(code) + 1;
+                while (message.charAt(index) != ')') {
+                    builder.append(message.charAt(index));
+                    index++;
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        return builder.toString();
     }
 
     private void disableMotionButtons() {

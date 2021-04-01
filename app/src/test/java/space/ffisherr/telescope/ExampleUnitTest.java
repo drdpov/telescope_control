@@ -2,16 +2,16 @@ package space.ffisherr.telescope;
 
 import org.junit.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
-/**
- * Example local unit test, which will execute on the development machine (host).
- *
- * @see <a href="http://d.android.com/tools/testing">Testing documentation</a>
- */
 public class ExampleUnitTest {
+
     @Test
-    public void addition_isCorrect() {
-        assertEquals(4, 2 + 2);
+    public void test() {
+        assertEquals("2500", MainActivity.extractMessage("([2500)([6767)", "["));
+        assertEquals("3450", MainActivity.extractMessage("([6767)(]3450)(]6767)", "]"));
+        assertEquals("", MainActivity.extractMessage("([6", "]"));
+//        assertEquals("", MainActivity.extractMessage("(]6dfvfdtt345t4gg", "]"));
     }
+
 }

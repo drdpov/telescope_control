@@ -38,13 +38,13 @@ public class Connection {
         @Override
         public void run() {
             // Insert custom code here
-            System.out.println("Зашли в чтение");
+//            System.out.println("Зашли в чтение");
             try {
                 DataInputStream dIn = new DataInputStream(socket.getInputStream());
 //                BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
 //                String line = in.readLine();
                 final int avaliable = dIn.available();
-                System.out.println("Доступно для чтения: " + avaliable);
+//                System.out.println("Доступно для чтения: " + avaliable);
                 final byte[] bytes = new byte[avaliable];
                 if (avaliable > 0) {
                     int cnt = 0;
@@ -53,7 +53,7 @@ public class Connection {
                         bytes[cnt] = b;
                         cnt++;
                     }
-                    System.out.println("Прочитано: " + new String(bytes, StandardCharsets.UTF_8));
+//                    System.out.println("Прочитано: " + new String(bytes, StandardCharsets.UTF_8));
                     eventListener.receivedMessage(new String(bytes, StandardCharsets.UTF_8)); //here you process you line result
                 }
             } catch (Exception ex) {
