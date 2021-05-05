@@ -3,6 +3,7 @@ package space.ffisherr.telescope;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.os.Bundle;
 import android.os.StrictMode;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -11,7 +12,6 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import android.os.Bundle;
 import androidx.appcompat.widget.AppCompatRadioButton;
 import androidx.appcompat.widget.Toolbar;
 import androidx.preference.PreferenceManager;
@@ -29,14 +29,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private ImageButton downBtn;
     private Button stopButton;
     private TextView statusField;
-    private TextView errorField;
     private Connection connection = null;
     private SharedPreferences settings;
     private String host;
     private String port;
     private String sPwd;
     private String speed = "1200";
-    private TextView azimuthTextView, zenithAngleTextView, u1TextView, u2TextView;
+    private TextView azimuthTextView, zenithAngleTextView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,7 +44,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         setContentView(R.layout.activity_main);
         initButtons();
         disableMotionButtons();
-        errorField = findViewById(R.id.errorField);
         statusField = findViewById(R.id.statusField);
         slowSpeed = findViewById(R.id.slow_speed);
         commonSpeed = findViewById(R.id.common_speed);
@@ -53,8 +51,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         highestSpeed = findViewById(R.id.highest_speed);
         azimuthTextView = findViewById(R.id.azimuthTextView);
         zenithAngleTextView = findViewById(R.id.zenithAngleTextView);
-        u1TextView = findViewById(R.id.u1TextView);
-        u2TextView = findViewById(R.id.u2TextView);
 
         final Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -259,8 +255,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public void receivedMessage(String message) {
         azimuthTextView.setText("Азимут: " + extractMessage(message, "["));
         zenithAngleTextView.setText("Зенит угол: " + extractMessage(message, "]"));
-        u1TextView.setText("U1: " + extractMessage(message, "%"));
-        u2TextView.setText("U2: " + extractMessage(message, "@"));
+//        u1TextView.setText("U1: " + extractMessage(message, "%"));
+//        u2TextView.setText("U2: " + extractMessage(message, "@"));
         System.out.println("Принято сообщение: " + message);
     }
 
@@ -297,7 +293,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     @Override
     public void errorOccured(String status, String errorMessage) {
         statusField.setText(status);
-        errorField.setText(errorMessage);
+        System.out.println(errorMessage);
     }
 
     private void sendStart() {

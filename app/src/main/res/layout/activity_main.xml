@@ -22,34 +22,40 @@
                 android:textColor="@android:color/holo_red_light" android:checked="false"
                 android:text="@string/speed_200" android:gravity="center"
                 android:button="@android:color/transparent" android:onClick="onSpeedSwitchClick"
-                android:layout_weight="1" android:background="@drawable/radio_button_left_selector" />
+                android:layout_weight="0.5" android:background="@drawable/radio_button_left_selector" />
         <androidx.appcompat.widget.AppCompatRadioButton
                 android:layout_width="0dp" android:layout_height="50dp"
                 android:id="@+id/common_speed"
                 android:textColor="@android:color/holo_red_light" android:checked="false"
                 android:text="@string/speed_800" android:gravity="center"
                 android:button="@android:color/transparent" android:onClick="onSpeedSwitchClick"
-                android:layout_weight="1" android:background="@drawable/radio_button_center_selector" />
+                android:layout_weight="0.6" android:background="@drawable/radio_button_center_selector" />
         <androidx.appcompat.widget.AppCompatRadioButton
                 android:layout_width="0dp" android:layout_height="50dp"
                 android:id="@+id/high_speed"
                 android:textColor="@android:color/white" android:checked="true"
                 android:text="@string/speed_1200" android:gravity="center"
                 android:button="@android:color/transparent" android:onClick="onSpeedSwitchClick"
-                android:layout_weight="1" android:background="@drawable/radio_button_center_selector" />
+                android:layout_weight="0.7" android:background="@drawable/radio_button_center_selector" />
         <androidx.appcompat.widget.AppCompatRadioButton
                 android:layout_width="0dp" android:layout_height="50dp"
                 android:id="@+id/highest_speed"
                 android:textColor="@android:color/holo_red_light" android:checked="false"
                 android:text="@string/speed_1600" android:gravity="center"
                 android:button="@android:color/transparent" android:onClick="onSpeedSwitchClick"
-                android:layout_weight="1" android:background="@drawable/radio_button_right_selector" />
+                android:layout_weight="0.7" android:background="@drawable/radio_button_right_selector" />
 
 
     </RadioGroup>
+    <view
+            class="space.ffisherr.telescope.DrawView"
+            android:layout_width="match_parent"
+            android:layout_height="202dp"
+            android:id="@+id/drawMapView"/>
     <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:background="@color/white"
             tools:context=".MainActivity">
         <ImageButton
                 android:background="@color/white"
@@ -58,8 +64,7 @@
                 android:layout_height="wrap_content" android:id="@+id/upButton"
                 app:layout_constraintEnd_toStartOf="@+id/rightButton"
                 app:layout_constraintStart_toEndOf="@+id/leftButton"
-                app:layout_constraintHorizontal_bias="0.45" app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginTop="100dp"/>
+                app:layout_constraintTop_toTopOf="parent" android:layout_marginTop="12dp"/>
         <ImageButton
                 android:background="@color/white"
                 android:src="@drawable/down_arrow"
@@ -67,73 +72,54 @@
                 android:layout_height="wrap_content" android:id="@+id/downButton"
                 app:layout_constraintEnd_toStartOf="@+id/rightButton"
                 app:layout_constraintStart_toEndOf="@+id/leftButton"
-                app:layout_constraintHorizontal_bias="0.509"
-                app:layout_constraintTop_toBottomOf="@+id/upButton" android:layout_marginTop="164dp"/>
+                app:layout_constraintBottom_toTopOf="@+id/stopButton"/>
         <ImageButton
                 android:background="@color/white"
                 android:src="@drawable/left_arrow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:id="@+id/leftButton"
-                app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="32dp" app:layout_constraintBottom_toTopOf="@+id/downButton"
-                android:layout_marginTop="28dp"
-                android:layout_marginBottom="28dp" app:layout_constraintTop_toBottomOf="@+id/upButton"
-                app:layout_constraintVertical_bias="1.0"/>
+                app:layout_constraintBottom_toTopOf="@+id/downButton"
+                app:layout_constraintTop_toBottomOf="@+id/upButton"
+                app:layout_constraintEnd_toStartOf="@+id/rightButton" android:layout_marginEnd="92dp"
+                app:layout_constraintVertical_bias="0.444"/>
         <ImageButton
                 android:background="@color/white"
                 android:src="@drawable/right_arrow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:id="@+id/rightButton"
-                app:layout_constraintEnd_toEndOf="parent" android:layout_marginEnd="28dp"
-                app:layout_constraintBottom_toTopOf="@+id/downButton" android:layout_marginBottom="28dp"
-                android:layout_marginTop="28dp"
-                app:layout_constraintTop_toBottomOf="@+id/upButton" app:layout_constraintVertical_bias="0.941"
-                app:layout_constraintStart_toEndOf="@+id/leftButton" app:layout_constraintHorizontal_bias="1.0"/>
+                app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toTopOf="@+id/downButton"
+                app:layout_constraintTop_toBottomOf="@+id/upButton"/>
         <TextView
                 android:text="@string/init_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:id="@+id/statusField"
-                app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginTop="140dp" android:layout_marginStart="24dp"/>
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="16dp" app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginTop="24dp"/>
         <Button
                 android:text="@string/stop"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="80dp" android:id="@+id/stopButton"
                 app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.498"
-                android:layout_marginBottom="40dp"/>
-        <TextView
-                android:layout_width="0dp"
-                android:layout_height="0dp" android:id="@+id/errorField"
-                app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/downButton"
-                app:layout_constraintBottom_toTopOf="@+id/stopButton" app:layout_constraintEnd_toEndOf="parent"/>
+                android:layout_marginBottom="40dp"
+                android:bottomRightRadius="5dp"
+                android:bottomLeftRadius="5dp"
+                android:topLeftRadius="5dp"
+                android:topRightRadius="5dp"/>
         <TextView
                 android:text="Азимут:"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:id="@+id/azimuthTextView"
-                app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginTop="24dp" app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginEnd="340dp"/>
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="16dp" app:layout_constraintTop_toBottomOf="@+id/statusField"
+                android:layout_marginTop="16dp"/>
         <TextView
                 android:text="Зентиный угол:"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:id="@+id/zenithAngleTextView"
-                android:layout_marginTop="24dp"
-                app:layout_constraintTop_toBottomOf="@+id/azimuthTextView" app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginEnd="288dp"/>
-        <TextView
-                android:text="U1: "
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" android:id="@+id/u1TextView"
-                app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginTop="28dp" app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginEnd="104dp"/>
-        <TextView
-                android:text="U2: "
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" android:id="@+id/u2TextView"
-                app:layout_constraintTop_toBottomOf="@+id/u1TextView"
-                android:layout_marginTop="24dp" app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginEnd="108dp"/>
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/azimuthTextView"
+                app:layout_constraintStart_toStartOf="parent" android:layout_marginStart="16dp"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </LinearLayout>
